@@ -1,8 +1,5 @@
 Ext.onReady(function () {
 
-    // Глобальные всплывающие подсказки (qtip)
-    Ext.QuickTips.init();
-
     Ext.create('Ext.container.Viewport', {
         layout: {
             type: 'vbox',

@@ -1,6 +1,6 @@
-<?php
-// Позже здесь появится проверка сессии:
-// если пользователь уже вошёл — сразу редирект в welcome.php
+﻿<?php
+// Страница регистрации.
+// Если пользователь уже авторизован - можно сразу отправлять на welcome.php
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -17,11 +17,13 @@
     <script type="text/javascript" src="/libs/ext4/ext-theme-neptune.js"></script>
     <script type="text/javascript" src="/libs/ext4/locale/ext-lang-ru.js"></script>
 
+    <link rel="stylesheet" type="text/css" href="libs/sweetalert2/dist/sweetalert2.min.css">
+    <script type="text/javascript" src="libs/sweetalert2/dist/sweetalert2.all.min.js"></script>
+
     <script type="text/javascript" src="js/common.js"></script>
 
     <script type="text/javascript" src="js/registration.js"></script>
 </head>
 <body>
-    <noscript>Для работы страницы необходимо включить JavaScript.</noscript>
 </body>
 </html>
