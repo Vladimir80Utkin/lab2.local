@@ -1,7 +1,7 @@
 <?php
 
     return[
-        "host"      =>  "192.168.1.36",
+        "host"      =>  "localhost",
         "port"      =>  "5432",
         "db_name"   =>  "mysite",
         "user"      =>  "postgres",
