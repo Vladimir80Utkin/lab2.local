@@ -51,6 +51,7 @@ Ext.onReady(function () {
                     name: 'password2',
                     inputType: 'password',
                     emptyText: 'Повторите пароль',
+                    submitValue: false,
                     validator: function (value) {
                         let password = this.up('form').down('[name=password]').getValue();
                         if (value == password) { return true; }
@@ -90,11 +91,21 @@ Ext.onReady(function () {
                         if (registration_form.isValid()) {
                             registration_form.submit({
                                 url: 'api/register.php',
-                                success: function () {
-                                    alert('Пользователь успешно зарегистрирован!');
+                                success: function (form, action) {
+                                    let result = action.result ? action.result : {};
+                                    Swal.fire({
+                                        title: "Успешно", 
+                                        icon: "success", 
+                                        text: result.message ? result.message : 'Регистрация выполнена.'
+                                    });
                                 },
-                                failure: function () {
-                                    alert('Ошибка регистрации');
+                                failure: function (form, action) {
+                                    let result = action.result ? action.result : {};
+                                    Swal.fire({
+                                        title: "Ошибка", 
+                                        icon: "error", 
+                                        text: result.message ? result.message : 'Ошибка регистрации!'
+                                    });
                                 }
                             })
                         }
@@ -103,5 +114,4 @@ Ext.onReady(function () {
             ]
         }]
     });
-
 });

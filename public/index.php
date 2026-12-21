@@ -1,4 +1,10 @@
-﻿<?php
+<?php 
+    session_start();
+    if(!empty($_SESSION['uid'])){
+        header('Location:/main.php');
+        exit;
+    }
+    // die;
 // Страница входа.
 // Если пользователь уже авторизован - можно сразу отправлять на welcome.php
 ?>

@@ -13,7 +13,6 @@ Ext.onReady(function () {
             width: 380,
             bodyPadding: 20,
             frame: true,
-
             defaultType: 'textfield',
             defaults: {
                 anchor: '100%',
@@ -61,6 +60,31 @@ Ext.onReady(function () {
             buttons: [
                 {
                     text: 'Войти',
+                    handler:function () {
+                        let authorization_form = this.up('form');
+                        if (authorization_form.isValid()) {
+                            authorization_form.submit({
+                                url: 'api/login.php',
+                                success: function (form, action) {
+                                    let result = action.result ? action.result : {};
+                                    Swal.fire({
+                                        title: "Успешно", 
+                                        icon: "success", 
+                                        text: result.message ? result.message : 'Регистрация выполнена.'
+                                    });
+                                    window.location.href = 'main.php';
+                                },
+                                failure: function (form, action) {
+                                    let result = action.result ? action.result : {};
+                                    Swal.fire({
+                                        title: "Ошибка", 
+                                        icon: "error", 
+                                        text: result.message ? result.message : 'Ошибка авторизации!'
+                                    });
+                                }
+                            })
+                        }
+                    }
                 }
             ]
         }]
