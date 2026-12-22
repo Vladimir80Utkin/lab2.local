@@ -70,7 +70,7 @@ Ext.onReady(function () {
                                     Swal.fire({
                                         title: "Успешно", 
                                         icon: "success", 
-                                        text: result.message ? result.message : 'Регистрация выполнена.'
+                                        text: result.message ? result.message : 'Вход выполнен.'
                                     });
                                     window.location.href = 'main.php';
                                 },

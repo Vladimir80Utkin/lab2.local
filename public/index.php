@@ -27,6 +27,7 @@
     <link rel="stylesheet" type="text/css" href="libs/sweetalert2/dist/sweetalert2.min.css">
     <script type="text/javascript" src="libs/sweetalert2/dist/sweetalert2.all.min.js"></script>
 
+    
     <script type="text/javascript" src="js/common.js"></script>
 
     <script type="text/javascript" src="js/authorization.js"></script>

@@ -10,4 +10,13 @@ Ext.apply(Ext.form.field.VTypes,{
         return value.length >= 6;
     },
     passwordText: 'Пароль не может быть короче 6 символов'
-})
+});
+
+Ext.define('App.button.LogoutButton',{
+    extend: 'Ext.button.Button',
+    alias: 'widget.logoutbutton',
+    text: 'Выход',
+    handler:function(){
+        window.location.href = "logout.php";
+    }
+});

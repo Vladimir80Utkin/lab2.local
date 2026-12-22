@@ -13,6 +13,9 @@
         ));
     }
 
+    $login  = isset($_POST['login']) && is_string($_POST['login']) ? trim($_POST['login']) : '';
+    $password   = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
+
     $user = find_user_by_login($conn, $_POST['login']);
     if ($user === false) {
         json_response(array(
@@ -30,9 +33,11 @@
     }
 
     session_start();
+    session_regenerate_id(true);
+
     $_SESSION['uid'] = $user['id'];
     $_SESSION['login'] = $user['login'];
-    $_SESSION['role'] = $user['prava'];
+    $_SESSION['role'] = $user['role'];
 
 
     json_response(array(
