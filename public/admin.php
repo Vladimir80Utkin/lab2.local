@@ -29,7 +29,7 @@
         var CURRENT_USER = {
             id:     <?php echo isset($_SESSION['uid'])      ?   (int)   $_SESSION['uid'] : 0 ;?>,
             login:  <?php echo isset($_SESSION['login'])    ?   (string)$_SESSION['login'] : '';?>,
-            role:  <?php echo isset($_SESSION['role'])     ?   (int) $_SESSION['role'] : 0;?>
+            role:   <?php echo isset($_SESSION['role']) ? (int)$_SESSION['role'] : 0;?>
         };
     </script>
 

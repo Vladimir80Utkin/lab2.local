@@ -21,14 +21,16 @@
 
     <script type="text/javascript">
         var CURRENT_USER = {
-            id:     <?php echo isset($_SESSION['uid'])      ?   (int)   $_SESSION['uid'] : 0 ;?>,
-            login:  <?php echo isset($_SESSION['login'])    ?   (string)$_SESSION['login'] : '', JSON_UNESCAPED_UNICODE;?>,
-            role:  <?php echo isset($_SESSION['role'])     ?   (int) $_SESSION['role'] : 0;?>
+            id:     <?php echo isset($_SESSION['uid']) ? (int)$_SESSION['uid'] : 0 ;?>,
+            login:  <?php echo json_encode( isset($_SESSION['login']) ? (string)$_SESSION['login'] : '', JSON_UNESCAPED_UNICODE) ;?>,
+            role:   <?php echo isset($_SESSION['role']) ? (int)$_SESSION['role'] : 0;?>
         };
     </script>
 
     <link rel="stylesheet" type="text/css" href="libs/sweetalert2/dist/sweetalert2.min.css">
     <script type="text/javascript" src="libs/sweetalert2/dist/sweetalert2.all.min.js"></script>
+
+    <script type="text/javascript" src="js/common.js"></script>
 
     <script type="text/javascript" src="js/main.js"></script>
 </head>

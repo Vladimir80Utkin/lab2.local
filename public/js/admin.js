@@ -1,15 +1,39 @@
 Ext.onReady(function () {
-    var store = Ext.create('Ext.data.Store', {
-        fields: ['id', 'login', 'password', 'role'],
+    var users_store = Ext.create('Ext.data.Store', {
+        fields: ['id', 'login', 'role', 'reg_date'],
+        proxy:{
+            type: 'ajax',
+            url: 'api/users_store.php',
+            reader:{
+                type: 'json',
+                root: 'users',
+                successProperty: 'success',
+                messageProperty: 'message'
+            },
+            listeners: {
+                exception: function (proxy, response) {
+                    var message = "Не удалось загрузить список пользоваетелй!";
+                    try {
+                        let response_text = Ext.decode(response.responseText); 
+                        if (response_text && response_text.message) { message = response_text.message; }
+                    } 
+                    catch (error) {}
+                    Swal.fire({ title: 'Ошибка', icon: 'error', text: message});
+                }
+            }
+        },
+        autoLoad: true,
+    });
+
+    var roles_store = Ext.create('Ext.data.Store', {
+        fields: ['role', 'name'],
         data: [
-            { id: 1, login: 'admin', role: 'Администратор' },
-            { id: 2, login: 'ivan',  role: 'Пользователь' },
-            { id: 3, login: 'olga',  role: 'Пользователь' }
+            { role: 0, name: 'Пользователь' },
+            { role: 1, name: 'Администратор' }
         ]
     });
 
     var formPanel = Ext.create('Ext.form.Panel', {
-        title: 'Данные пользователя',
         flex: 1,
         bodyPadding: 10,
         defaults: {
@@ -17,42 +41,70 @@ Ext.onReady(function () {
             labelWidth: 70
         },
         items: [
-            { xtype: 'hiddenfield', name: 'id' },      // name = поле в record
-            { xtype: 'textfield', name: 'login', fieldLabel: 'Логин' },
-            { xtype: 'textfield', name: 'role',  fieldLabel: 'Роль' }
+            { 
+                xtype: 'displayfield', 
+                name: 'id',
+                fieldLabel: 'ID',
+                // submitValue: false
+            },
+            { 
+                xtype: 'displayfield', 
+                name: 'password',
+                // fieldLabel: 'ID',
+                submitValue: false
+            },
+            { 
+                xtype: 'textfield', 
+                name: 'login', 
+                fieldLabel: 'Логин' 
+            },
+            { 
+                xtype: 'combobox',
+                store: roles_store,
+                name: 'role',  
+                fieldLabel: 'Роль',
+                displayField: 'name',
+                valueField: 'role'
+            }
         ],
+        buttonAlign: 'center',
         buttons: [
             {
-                text: 'Сохранить в грид',
+                text: 'Сохранить изменения',
                 handler: function () {
                     var form = this.up('form').getForm();
-                    var record = form.getRecord(); // record, загруженный через loadRecord()
+                    if (!form.isValid()) { return; }
 
-                    if (!record) {
-                        Ext.Msg.alert('Ошибка', 'Сначала выберите строку в гриде.');
-                        return;
-                    }
-
-                    form.updateRecord(record); // значения из формы -> обратно в record
-                    // грид обновится автоматически, т.к. он показывает данные этого store/record
+                    form.submit({
+                        url: 'api/admin_update_user.php',
+                        success: function () {
+                            changeDataWindow.hide();
+                            users_store.load();
+                            Swal.fire({ title: 'Успешно', icon: 'success', text: 'Данные обновлены.' });
+                        },
+                        failure: function (form, action) {
+                            var result = action.result || {};
+                            Swal.fire({ title: 'Ошибка', icon: 'error', text: result.message || 'Не удалось сохранить!' });
+                        }
+                    }); 
                 }
             }
         ]
     });
 
     var changeDataWindow = Ext.create('Ext.window.Window',{
+        title: 'Данные пользователя',
         modal: true,
+        closeAction: 'hide',
         resizable: false,
-        items:[
-            formPanel
-        ]
+        items:[formPanel]
 
     });
 
     var gridPanel = Ext.create('Ext.grid.Panel', {
         title: 'Список пользователей',
         titleAlign: 'center',
-        store: store,
+        store: users_store,
         selModel: Ext.create('Ext.selection.CheckboxModel', {
             mode: 'SINGLE',
             allowDeselect: true
@@ -62,9 +114,31 @@ Ext.onReady(function () {
                 align: 'center'
             },
             items:[
-                { text: 'ID',    dataIndex: 'id',    width: 60 },
-                { text: 'Логин', dataIndex: 'login', flex: 1 },
-                { text: 'Роль',  dataIndex: 'role',  flex: 1 },
+                { 
+                    text: 'ID',
+                    dataIndex: 'id',
+                    width: 60
+                },
+                { 
+                    text: 'Логин', 
+                    dataIndex: 'login', 
+                    flex: 1 
+                },
+                { 
+                    text: 'Роль',  
+                    dataIndex: 'role',  
+                    flex: 1,
+                     renderer: function(value){
+                        if (value === 1) { return 'Администратор'; }
+                        else if (value === 0) { return 'Пользователь'; }
+                        return 'Отсутствует';;
+                    }
+                },
+                { 
+                    text: 'Дата регистрации',  
+                    dataIndex: 'reg_date',  
+                    flex: 1 
+                },
             ]
         },
         // listeners: {
@@ -78,11 +152,19 @@ Ext.onReady(function () {
         //     }
         // },
         buttons:[
+            {
+                xtype: 'button',
+                text: 'Назад',
+                handler: function (){
+                    window.history.back();
+                }
+            },
             '->',            
             {
-                xtype: 'logoutbutton',
+                xtype: 'button',
                 text: 'Изменить',
                 handler: function (){
+
                     let selectedRecords = gridPanel.getSelectionModel().getSelection();
                     if(selectedRecords.length < 1){
                         Swal.fire({
@@ -94,9 +176,12 @@ Ext.onReady(function () {
                     }
 
                     let selectedRecord = selectedRecords[0];
+                    formPanel.getForm().reset(true); 
                     formPanel.getForm().loadRecord(selectedRecord);
-                    console.log(selectedRecord);
                     changeDataWindow.show(); 
+
+                    console.log(users_store);
+                    console.log(selectedRecord);                    
                 }
             },
             '->',

@@ -93,10 +93,10 @@
 
     function update_user_password($conn, $id, $password){
 
-        $sql = "UPDATE users 
-                SET password = $2
+        $sql = 'UPDATE users 
+                SET "password" = $2
                 WHERE id = $1
-        ";
+        ';
 
         $params = array(
             $id,
