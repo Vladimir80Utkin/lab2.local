@@ -42,16 +42,11 @@ Ext.onReady(function () {
         },
         items: [
             { 
+                // возможно скрыть позже.
                 xtype: 'displayfield', 
                 name: 'id',
                 fieldLabel: 'ID',
-                // submitValue: false
-            },
-            { 
-                xtype: 'displayfield', 
-                name: 'password',
-                // fieldLabel: 'ID',
-                submitValue: false
+                submitValue: true
             },
             { 
                 xtype: 'textfield', 

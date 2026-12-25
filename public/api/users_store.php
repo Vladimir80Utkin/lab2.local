@@ -5,20 +5,20 @@
 
     session_start();
 
-    $conn = db();
-    if (!$conn) {
-        json_response(array(
-            "success" => false,
-            "message" => "База данных недоступна!"
-        ));
-    }
-
     $role = isset($_SESSION['role']) ? (int)$_SESSION['role'] : 0;
 
     if(empty($_SESSION['uid']) || $role != 1){
         json_response(array(
             "success" => false,
             "message" => "Доступ запрещен!"
+        ));
+    }
+
+    $conn = db();
+    if (!$conn) {
+        json_response(array(
+            "success" => false,
+            "message" => "База данных недоступна!"
         ));
     }
 
