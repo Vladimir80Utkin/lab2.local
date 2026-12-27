@@ -1,27 +1,47 @@
 Ext.onReady(function () {
-    var user = window.CURRENT_USER || { id: 0, login: '', role: 0 };
+    var user = window.CURRENT_USER || { id: 0, login: '', role: 0, reg_date: '', reg_time: '' };
 
     function roleName(role) {
         if (role === 1) { return 'Администратор'; }
         return 'Пользователь';
     }
 
-    // --- Информация о пользователе ---
     var profilePanel = Ext.create('Ext.form.Panel', {
         title: 'Профиль',
-        bodyPadding: 20,
+        bodyPadding: '0 0 20 0',
         defaults: {
             anchor: '100%',
-            labelWidth: 90
+            labelAlign: 'top',
+            padding: '10'
         },
         items: [
-            { xtype: 'displayfield', fieldLabel: 'ID',    name: 'id',    value: user.id },
-            { xtype: 'displayfield', fieldLabel: 'Логин', name: 'login', value: user.login },
-            { xtype: 'displayfield', fieldLabel: 'Роль',  name: 'role',  value: roleName(user.role) }
+            { 
+                xtype: 'displayfield',
+                fieldLabel: 'Дата регистрации',
+                name: 'reg_date',
+                value: user.reg_date 
+            },
+            { 
+                xtype: 'displayfield', 
+                fieldLabel: 'Время регистрации',    
+                name: 'reg_time',    
+                value: user.reg_time 
+            },
+            { 
+                xtype: 'displayfield', 
+                fieldLabel: 'Логин', 
+                name: 'login', 
+                value: user.login 
+            },
+            { 
+                xtype: 'displayfield', 
+                fieldLabel: 'Роль', 
+                name: 'role',  
+                value: roleName(user.role) 
+            }
         ]
     });
 
-    // --- Окно смены логина ---
     var changeLoginForm = Ext.create('Ext.form.Panel', {
         bodyPadding: 15,
         defaults: { anchor: '100%', labelWidth: 110, msgTarget: 'under' },

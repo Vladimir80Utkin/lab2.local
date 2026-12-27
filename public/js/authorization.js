@@ -66,12 +66,6 @@ Ext.onReady(function () {
                             authorization_form.submit({
                                 url: 'api/login.php',
                                 success: function (form, action) {
-                                    let result = action.result ? action.result : {};
-                                    Swal.fire({
-                                        title: "Успешно", 
-                                        icon: "success", 
-                                        text: result.message ? result.message : 'Вход выполнен.'
-                                    });
                                     window.location.href = 'main.php';
                                 },
                                 failure: function (form, action) {

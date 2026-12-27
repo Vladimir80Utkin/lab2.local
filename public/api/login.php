@@ -38,6 +38,8 @@
     $_SESSION['uid'] = $user['id'];
     $_SESSION['login'] = $user['login'];
     $_SESSION['role'] = $user['role'];
+    $_SESSION['reg_date'] = $user['reg_date'];
+    $_SESSION['reg_time'] = $user['reg_time'];
 
 
     json_response(array(
