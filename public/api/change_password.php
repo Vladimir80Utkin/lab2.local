@@ -42,7 +42,7 @@
         ));
     }
 
-    $current_password = isset($_POST['current_password']) ? $_POST['current_password'] : null;
+    $current_password = isset($_POST['current_password']) && is_string($_POST['current_password']) ? $_POST['current_password'] : null;
     if ($current_password === null) {
         json_response(array(
             "success" => false,
@@ -57,15 +57,15 @@
         ));
     }
 
-    $new_password = isset($_POST['pssword']) ? isset($_POST['pssword']) && is_string(isset($_POST['pssword'])) : '';
-    if(!isValidPassword($current_password)){
+    $new_password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
+    if(!isValidPassword($new_password)){
         json_response(array(
             "success" => false,
             "message" => "Новый пароль не соответствует требованиям!"
         ));
     }
 
-    $sql = 'UPDATE users SET password = $2 WHERE id = $1';
+    $sql = 'UPDATE users SET "password" = $2 WHERE id = $1';
     $result = pg_query_params($conn, $sql, array($user_id, password_hash($new_password,PASSWORD_BCRYPT)));
     if (!$result) { 
         json_response(array(
