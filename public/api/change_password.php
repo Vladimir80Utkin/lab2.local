@@ -65,12 +65,11 @@
         ));
     }
 
-    $sql = 'UPDATE users SET "password" = $2 WHERE id = $1';
-    $result = pg_query_params($conn, $sql, array($user_id, password_hash($new_password,PASSWORD_BCRYPT)));
-    if (!$result) { 
+    $updated = update_user_password($conn, $user_id, $new_password);
+    if(!$updated){
         json_response(array(
             "success" => false,
-            "message" => "Не удалось изменить пароль!"
+            "message" => "Не удалось сменить пароль!"
         ));
     }
 
