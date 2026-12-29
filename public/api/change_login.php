@@ -43,9 +43,6 @@
         ));
     }
 
-    
-
-
     $login = isset($_POST['login']) && is_string($_POST['login']) ? trim($_POST['login']) : '';
     if (!isValidLogin($login)) {
         json_response(array(
@@ -54,12 +51,36 @@
         ));
     }
 
+    $existingUser = find_user_by_login($conn, $login);
+    if($existingUser === false){
+        json_response(array(
+            "success" => false,
+            "message" => "Ошибка при проверке логина!"
+        ));
+    }
+
+    if($existingUser !== null && (int)$user_id !== (int)$existingUser['id']){
+        json_response(array(
+            "success" => false,
+            "message" => "Логин занят!"
+        ));
+    }
+
+    $updated = update_user_login($conn, $user_id, $login);
+    if(!$updated){
+        json_response(array(
+            "success" => false,
+            "message" => "Не удалось сменить логин!"
+        ));
+    }
     
-   
+   $_SESSION['login'] = $login;
 
   
 
     json_response(array(
-        "success" => true
+        "success" => true,
+        "login" => $login,
+        "message" => "Логин успешно изменен!"
     )); 
 

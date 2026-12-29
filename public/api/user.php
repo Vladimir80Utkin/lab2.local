@@ -108,3 +108,23 @@
         if(!$result){ return false; }
         return pg_affected_rows($result) > 0;
     }
+
+
+
+    function update_user_login($conn, $id, $login){
+
+        $sql = 'UPDATE users 
+                SET login = $2
+                WHERE id = $1
+        ';
+
+        $params = array(
+            $id,
+            trim($login)
+        );
+
+         $result = pg_query_params($conn, $sql, $params);
+
+        if(!$result){ return false; }
+        return pg_affected_rows($result) > 0;
+    }
