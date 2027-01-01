@@ -7,14 +7,14 @@ Ext.onReady(function () {
         }
     });
 
-    var user = window.CURRENT_USER || { id: 0, login: '', role: 0, reg_date: '', reg_time: '' };
+    let user = window.CURRENT_USER || { id: 0, login: '', role: 0, reg_date: '', reg_time: '' };
 
     function roleName(role) {
         if (role === 1) { return 'Администратор'; }
         return 'Пользователь';
     }
 
-    var profilePanel = Ext.create('Ext.form.Panel', {
+    let profilePanel = Ext.create('Ext.form.Panel', {
         title: 'Профиль',
         bodyPadding: '0 0 20 0',
         defaults: {
@@ -50,7 +50,7 @@ Ext.onReady(function () {
         ]
     });
 
-    var changeLoginForm = Ext.create('Ext.form.Panel', {
+    let changeLoginForm = Ext.create('Ext.form.Panel', {
         bodyPadding: 15,
         defaults: { anchor: '100%', labelWidth: 110, msgTarget: 'under' },
         items: [
@@ -69,19 +69,20 @@ Ext.onReady(function () {
             {
                 text: 'Сохранить',
                 handler: function () {
-                    var form = this.up('form').getForm();
+                    let form = this.up('form').getForm();
                     if (!form.isValid()) { return; }
+
+                    changeLoginWindow.close();
 
                     form.submit({
                         url: 'api/change_login.php',
                         success: function (form, action) {
-                            var result = action.result || {};
-                            var newLogin = result.login || form.findField('login').getValue();
+                            let result = action.result || {};
+                            let newLogin = result.login || form.findField('login').getValue();
 
                             user.login = newLogin;
                             profilePanel.getForm().findField('login').setValue(newLogin);
 
-                            changeLoginWindow.hide();
                             Swal.fire({
                                 title: 'Успешно',
                                 icon: 'success',
@@ -89,7 +90,7 @@ Ext.onReady(function () {
                             });
                         },
                         failure: function (form, action) {
-                            var result = action.result || {};
+                            let result = action.result || {};
                             Swal.fire({
                                 title: 'Ошибка',
                                 icon: 'error',
@@ -102,7 +103,7 @@ Ext.onReady(function () {
         ]
     });
 
-    var changeLoginWindow = Ext.create('Ext.window.Window', {
+    let changeLoginWindow = Ext.create('Ext.window.Window', {
         title: 'Смена логина',
         modal: true,
         resizable: false,
@@ -111,7 +112,7 @@ Ext.onReady(function () {
         items: [changeLoginForm]
     });
 
-    var changePasswordForm = Ext.create('Ext.form.Panel', {
+    let changePasswordForm = Ext.create('Ext.form.Panel', {
         width: 380,
         bodyPadding: 15,
         defaults: { 
@@ -191,14 +192,15 @@ Ext.onReady(function () {
             {
                 text: 'Сменить пароль',
                 handler: function () {
-                    var form = this.up('form').getForm();
+                    let form = this.up('form').getForm();
                     if (!form.isValid()) { return; }
+
+                    changePasswordWindow.close();
 
                     form.submit({
                         url: 'api/change_password.php',
                         success: function () {
                             form.reset();
-                            changePasswordWindow.hide();
                             Swal.fire({
                                 title: 'Успешно',
                                 icon: 'success',
@@ -206,7 +208,7 @@ Ext.onReady(function () {
                             });
                         },
                         failure: function (form, action) {
-                            var result = action.result || {};
+                            let result = action.result || {};
                             Swal.fire({
                                 title: 'Ошибка',
                                 icon: 'error',
@@ -219,7 +221,7 @@ Ext.onReady(function () {
         ]
     });
 
-    var changePasswordWindow = Ext.create('Ext.window.Window', {
+    let changePasswordWindow = Ext.create('Ext.window.Window', {
         title: 'Смена пароля',
         modal: true,
         resizable: false,
@@ -228,8 +230,7 @@ Ext.onReady(function () {
         items: [changePasswordForm]
     });
 
-    // --- Главная панель ---
-    var mainPanel = Ext.create('Ext.panel.Panel', {
+    let mainPanel = Ext.create('Ext.panel.Panel', {
         width: 620,
         bodyPadding: 10,
         layout: { type: 'vbox', align: 'stretch' },
@@ -255,7 +256,7 @@ Ext.onReady(function () {
             {
                 xtype: 'button',
                 text: 'Меню администратора',
-                hidden: user.role !== 1,          // в Ext JS 4 — hidden, а не hide
+                hidden: user.role !== 1,
                 handler: function () {
                     window.location.href = 'admin.php';
                 }
