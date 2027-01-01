@@ -111,7 +111,7 @@
         ));
     }
 
-    if($user_id === $_SESSION['uid']) { (int)$_SESSION['login'] = $login; }
+    if($user_id === (int)$_SESSION['uid']) { (int)$_SESSION['login'] = $login; }
 
     json_response(array(
             "success" => true,

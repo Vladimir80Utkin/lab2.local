@@ -27,9 +27,11 @@
 
     <script type="text/javascript">
         var CURRENT_USER = {
-            id:     <?php echo isset($_SESSION['uid'])      ?   (int)   $_SESSION['uid'] : 0 ;?>,
-            login:  <?php echo isset($_SESSION['login'])    ?   (string)$_SESSION['login'] : '';?>,
-            role:   <?php echo isset($_SESSION['role']) ? (int)$_SESSION['role'] : 0;?>
+            id:     <?php echo isset($_SESSION['uid']) ? (int)$_SESSION['uid'] : 0 ;?>,
+            login:  <?php echo json_encode( isset($_SESSION['login']) ? (string)$_SESSION['login'] : '', JSON_UNESCAPED_UNICODE) ;?>,
+            role:   <?php echo isset($_SESSION['role']) ? (int)$_SESSION['role'] : 0;?>,
+            reg_date:   <?php echo json_encode(isset($_SESSION['reg_date']) ? (string)$_SESSION['reg_date'] : '', JSON_UNESCAPED_UNICODE);?>,
+            reg_time:   <?php echo json_encode(isset($_SESSION['reg_time']) ? (string)$_SESSION['reg_time'] : '', JSON_UNESCAPED_UNICODE);?>
         };
     </script>
 

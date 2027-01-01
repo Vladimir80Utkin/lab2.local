@@ -1,4 +1,12 @@
 Ext.onReady(function () {
+
+    Ext.TaskManager.start({
+        interval: 50000,
+        run: function () {
+            Ext.Ajax.request({url: '/api/activity.php'});
+        }
+    });
+
     var user = window.CURRENT_USER || { id: 0, login: '', role: 0, reg_date: '', reg_time: '' };
 
     function roleName(role) {
@@ -263,4 +271,5 @@ Ext.onReady(function () {
         layout: { type: 'vbox', align: 'center', pack: 'center' },
         items: [mainPanel]
     });
+
 });

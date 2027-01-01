@@ -47,7 +47,14 @@
 
     function get_all_users($conn){
 
-        $sql = "SELECT id, login, role, to_char(reg_date, 'dd.mm.yyyy') as reg_date
+        $sql = "SELECT id, login, role, 
+                CASE
+                    WHEN online = 1 AND last_act > now() - interval '5 minutes'
+                    THEN 1 
+                    ELSE 0
+                END AS online, 
+                to_char(last_act, 'dd.mm.yyyy hh24:mi') as last_act, 
+                to_char(reg_date, 'dd.mm.yyyy') as reg_date
                 FROM users
         ";
 
@@ -61,6 +68,8 @@
             $row['id']      = (int)$row['id'];
             $row['login']   = (string)$row['login'];
             $row['role']    = (int)$row['role'];
+            $row['online']    = (int)$row['online'];
+            $row['last_act']= (string)$row['last_act'];
             $row['reg_date']= (string)$row['reg_date'];
 
             $users[] = $row;
@@ -73,7 +82,7 @@
 
     function create_user($conn, $login, $password, $rights = 0){
 
-        $sql = 'INSERT INTO users (login, "password", role, reg_date)
+        $sql = 'INSERT INTO users (login, "password", role, reg_date) 
                 VALUES ($1, $2, $3, now() )
         ';
 
@@ -93,15 +102,9 @@
 
     function update_user_password($conn, $id, $password){
 
-        $sql = 'UPDATE users 
-                SET "password" = $2
-                WHERE id = $1
-        ';
+        $sql = 'UPDATE users SET "password" = $2 WHERE id = $1';
 
-        $params = array(
-            $id,
-            password_hash($password, PASSWORD_BCRYPT)
-        );
+        $params = array($id, password_hash($password, PASSWORD_BCRYPT));
 
         $result = pg_query_params($conn, $sql, $params);
 
@@ -113,17 +116,52 @@
 
     function update_user_login($conn, $id, $login){
 
-        $sql = 'UPDATE users 
-                SET login = $2
-                WHERE id = $1
-        ';
+        $sql = 'UPDATE users SET login = $2 WHERE id = $1';
 
-        $params = array(
-            $id,
-            trim($login)
-        );
+        $params = array($id, trim($login));
 
-         $result = pg_query_params($conn, $sql, $params);
+        $result = pg_query_params($conn, $sql, $params);
+
+        if(!$result){ return false; }
+        return pg_affected_rows($result) > 0;
+    }
+
+
+
+    function set_user_last_activity($conn, $id){
+        $sql = 'UPDATE users SET last_act = now() WHERE id = $1';
+
+        $params = array($id);
+
+        $result = pg_query_params($conn, $sql, $params);
+
+        if(!$result){ return false; }
+        return pg_affected_rows($result) > 0;
+    }
+
+
+
+    function set_user_online($conn, $id){
+
+        $sql = 'UPDATE users SET online = 1, last_act = now() WHERE id = $1';
+
+        $params = array($id);
+
+        $result = pg_query_params($conn, $sql, $params);
+
+        if(!$result){ return false; }
+        return pg_affected_rows($result) > 0;
+    }
+
+    
+
+    function set_user_offline($conn, $id){
+
+        $sql = 'UPDATE users SET online = 0 WHERE id = $1';
+
+        $params = array($id);
+
+        $result = pg_query_params($conn, $sql, $params);
 
         if(!$result){ return false; }
         return pg_affected_rows($result) > 0;

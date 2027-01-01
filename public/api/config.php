@@ -6,6 +6,4 @@
         "db_name"   =>  "mysite",
         "user"      =>  "postgres",
         "password"  =>  "postgres"
-    ]
-
-?>
+    ];
