@@ -58,6 +58,14 @@
     }
 
     $new_password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
+
+    if ($new_password === $current_password) {
+         json_response(array(
+            "success" => false,
+            "message" => "Новый пароль соответствует старому!"
+        ));
+    }
+
     if(!isValidPassword($new_password)){
         json_response(array(
             "success" => false,

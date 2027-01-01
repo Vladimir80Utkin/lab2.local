@@ -8,7 +8,7 @@ Ext.onReady(function () {
         }
     });
 
-    var users_store = Ext.create('Ext.data.Store', {
+    let users_store = Ext.create('Ext.data.Store', {
         fields: ['id', 'login', 'role', 'online', 'last_act', 'reg_date'],
         proxy:{
             type: 'ajax',
@@ -21,7 +21,7 @@ Ext.onReady(function () {
             },
             listeners: {
                 exception: function (proxy, response) {
-                    var message = "Не удалось загрузить список пользоваетелй!";
+                    let message = "Не удалось загрузить список пользоваетелй!";
                     try {
                         let response_text = Ext.decode(response.responseText); 
                         if (response_text && response_text.message) { message = response_text.message; }
@@ -34,7 +34,7 @@ Ext.onReady(function () {
         autoLoad: true,
     });
 
-    var roles_store = Ext.create('Ext.data.Store', {
+    let roles_store = Ext.create('Ext.data.Store', {
         fields: ['role', 'name'],
         data: [
             { role: 0, name: 'Пользователь' },
@@ -42,7 +42,7 @@ Ext.onReady(function () {
         ]
     });
 
-    var formPanel = Ext.create('Ext.form.Panel', {
+    let formPanel = Ext.create('Ext.form.Panel', {
         flex: 1,
         bodyPadding: 10,
         defaults: {
@@ -75,7 +75,7 @@ Ext.onReady(function () {
             {
                 text: 'Сохранить изменения',
                 handler: function () {
-                    var form = this.up('form').getForm();
+                    let form = this.up('form').getForm();
                     if (!form.isValid()) { return; }
 
                     form.submit({
@@ -87,7 +87,7 @@ Ext.onReady(function () {
                             Swal.fire({ title: 'Успешно', icon: 'success', text: 'Данные обновлены.' });
                         },
                         failure: function (form, action) {
-                            var result = action.result || {};
+                            let result = action.result || {};
                             Swal.fire({ title: 'Ошибка', icon: 'error', text: result.message || 'Не удалось сохранить!' });
                         }
                     }); 
@@ -96,7 +96,7 @@ Ext.onReady(function () {
         ]
     });
 
-    var changeDataWindow = Ext.create('Ext.window.Window',{
+    let changeDataWindow = Ext.create('Ext.window.Window',{
         title: 'Данные пользователя',
         modal: true,
         closeAction: 'hide',
@@ -105,7 +105,7 @@ Ext.onReady(function () {
 
     });
 
-    var gridPanel = Ext.create('Ext.grid.Panel', {
+    let gridPanel = Ext.create('Ext.grid.Panel', {
         title: 'Список пользователей',
         titleAlign: 'center',
         store: users_store,

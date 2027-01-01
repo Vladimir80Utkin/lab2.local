@@ -66,6 +66,13 @@
         ));
     }
 
+    if($existingUser !== null && (int)$user_id === (int)$existingUser['id']){
+        json_response(array(
+            "success" => false,
+            "message" => "Вы уже используете этот логин!"
+        ));
+    }
+
     $updated = update_user_login($conn, $user_id, $login);
     if(!$updated){
         json_response(array(
